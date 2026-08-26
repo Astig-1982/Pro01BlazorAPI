@@ -12,6 +12,9 @@ public class FootballAPIService
         _httpClient = httpClient;
     }
 
+    /// <summary>
+    /// Retrieves the available football competitions.
+    /// </summary>
     public async Task<APIResponseModel> GetCompetitionsAsync()
     {
         try
