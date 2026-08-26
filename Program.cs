@@ -1,10 +1,15 @@
+using Pro01BlazorAPI.API;
 using Pro01BlazorAPI.Components;
+using Pro01BlazorAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddHttpClient<FootballAPIService>();
+builder.Services.AddSingleton<FootballPointsDatabaseService>();
 
 var app = builder.Build();
 
