@@ -1,3 +1,4 @@
+using DatabaseManagement;
 using Pro01BlazorAPI.API;
 using Pro01BlazorAPI.Components;
 using Pro01BlazorAPI.DatabaseServices;
@@ -12,8 +13,8 @@ builder.Services.AddRazorComponents()
 builder.Services.AddHttpClient<FootballAPIService>();
 builder.Services.AddSingleton<FootballPointsDatabaseService>();
 
-builder.Services.Configure<ProBlazorAPISettings>(
-    builder.Configuration.GetSection("ProBlazorAPISettings"));
+builder.Services.Configure<ProBlazorDbSettings>(
+    builder.Configuration.GetSection("Pro01BlazorAPISettings"));
 
 var app = builder.Build();
 

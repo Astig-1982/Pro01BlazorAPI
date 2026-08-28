@@ -19,7 +19,7 @@ public sealed class DatabaseMigrationService
 
     public DatabaseMigrationService(
         IMongoDatabase database,
-        IOptions<DatabaseSettings> settings,
+        IOptions<ProBlazorDbSettings> settings,
         IEnumerable<IDatabaseMigration> migrations,
         ILogger<DatabaseMigrationService> logger)
     {

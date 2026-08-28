@@ -7,19 +7,19 @@ using MongoDB.Driver;
 var builder = Host.CreateApplicationBuilder(args);
 
 // Bind the MongoDB settings from appsettings.json so the migration project can run independently.
-builder.Services.Configure<DatabaseSettings>(
-    builder.Configuration.GetSection(DatabaseSettings.SectionName));
+builder.Services.Configure<ProBlazorDbSettings>(
+    builder.Configuration.GetSection(ProBlazorDbSettings.SectionName));
 
 // Use one MongoDB client and database instance for the lifetime of this short-lived application.
 builder.Services.AddSingleton<IMongoClient>(serviceProvider =>
 {
-    var settings = serviceProvider.GetRequiredService<IOptions<DatabaseSettings>>().Value;
+    var settings = serviceProvider.GetRequiredService<IOptions<ProBlazorDbSettings>>().Value;
     return new MongoClient(settings.ConnectionString);
 });
 
 builder.Services.AddSingleton(serviceProvider =>
 {
-    var settings = serviceProvider.GetRequiredService<IOptions<DatabaseSettings>>().Value;
+    var settings = serviceProvider.GetRequiredService<IOptions<ProBlazorDbSettings>>().Value;
     var client = serviceProvider.GetRequiredService<IMongoClient>();
     return client.GetDatabase(settings.DatabaseName);
 });
