@@ -1,4 +1,4 @@
-namespace Pro01BlazorAPI.Services;
+namespace Pro01BlazorAPI.DatabaseServices;
 
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;

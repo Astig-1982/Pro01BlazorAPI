@@ -1,0 +1,29 @@
+using DatabaseManagement;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
+using MongoDB.Driver;
+
+var builder = Host.CreateApplicationBuilder(args);
+
+// Bind the MongoDB settings from appsettings.json so the migration project can run independently.
+builder.Services.Configure<DatabaseSettings>(
+    builder.Configuration.GetSection(DatabaseSettings.SectionName));
+
+// Use one MongoDB client and database instance for the lifetime of this short-lived application.
+builder.Services.AddSingleton<IMongoClient>(serviceProvider =>
+{
+    var settings = serviceProvider.GetRequiredService<IOptions<DatabaseSettings>>().Value;
+    return new MongoClient(settings.ConnectionString);
+});
+
+builder.Services.AddSingleton(serviceProvider =>
+{
+    var settings = serviceProvider.GetRequiredService<IOptions<DatabaseSettings>>().Value;
+    var client = serviceProvider.GetRequiredService<IMongoClient>();
+    return client.GetDatabase(settings.DatabaseName);
+});
+
+using var host = builder.Build();
+
+// DatabaseMigrationService and individual migrations will be registered and invoked in a later step.

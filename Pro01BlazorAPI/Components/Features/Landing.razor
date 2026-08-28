@@ -1,4 +1,5 @@
 @using Pro01BlazorAPI.API
+@using Pro01BlazorAPI.DatabaseServices
 @using Pro01BlazorAPI.Models
 
 @page "/footballRelated"
@@ -11,18 +12,32 @@
 
 <div class="button-div">
     <button @onclick="GetCompetitions">Competitions</button>
+    <button @onclick="SaveCompetitions">Save Competitions</button>
 </div>
 
 <div class="competitions-div">
-    @foreach (var competition in _competitions.Take(10))
-    {
-        <div>@competition.Name</div>
-    }
+    <table>
+        <thead>
+            <tr>
+                <th>Competition Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var competition in _competitions.Take(10))
+            {
+                <tr>
+                    <td>@competition.Name</td>
+                </tr>
+            }
+        </tbody>
+    </table>
 </div>
 
 @code {
     [Inject]
     public FootballAPIService ApiService { get; set; } = null!;
+    [Inject]
+    public FootballPointsDatabaseService DatabaseService { get; set; } = null!;
     private List<Competition> _competitions =[];
 
     private async Task GetCompetitions()
@@ -36,6 +51,11 @@
         {
             Console.WriteLine($"Error fetching competitions: {ex.Message}");
         }
+    }
+
+    private async Task SaveCompetitions()
+    {
+        await DatabaseService.SaveCompetitionsAsync(_competitions.Take(10).ToList());
     }
 }
 
