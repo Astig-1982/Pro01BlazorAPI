@@ -1,7 +1,7 @@
 using System.Text.Json;
-using Pro01BlazorAPI.Models;
+using ServerManagement.Models;
 
-namespace Pro01BlazorAPI.API;
+namespace ServerManagement.API;
 
 public class FootballAPIService
 {

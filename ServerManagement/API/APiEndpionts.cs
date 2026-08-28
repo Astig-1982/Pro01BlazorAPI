@@ -1,4 +1,4 @@
-namespace Pro01BlazorAPI.API;
+namespace ServerManagement.API;
 
 /// <summary>
 /// This class contains the endpoints

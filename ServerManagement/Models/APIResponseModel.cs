@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Pro01BlazorAPI.Models;
+namespace ServerManagement.Models;
 
 public class APIResponseModel
 {

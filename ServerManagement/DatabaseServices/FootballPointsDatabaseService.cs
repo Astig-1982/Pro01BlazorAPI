@@ -1,9 +1,9 @@
-namespace Pro01BlazorAPI.DatabaseServices;
+namespace ServerManagement.DatabaseServices;
 
 using DatabaseManagement;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
-using Pro01BlazorAPI.Models;
+using ServerManagement.Models;
 
 public class FootballPointsDatabaseService(IOptions<ProBlazorDbSettings> proBlazorAPISettings)
 {
@@ -18,4 +18,3 @@ public class FootballPointsDatabaseService(IOptions<ProBlazorDbSettings> proBlaz
             await _competitions.BulkWriteAsync(bulkSave);
         }
 }
-
