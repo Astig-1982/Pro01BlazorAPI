@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
-namespace ServerManagement.Models;
+namespace DatabaseManagement.Entities;
 
 public class Competition
 {

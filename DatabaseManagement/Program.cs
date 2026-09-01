@@ -1,4 +1,5 @@
 using DatabaseManagement;
+using DatabaseManagement.Migrations;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
@@ -23,6 +24,10 @@ builder.Services.AddSingleton(serviceProvider =>
     var client = serviceProvider.GetRequiredService<IMongoClient>();
     return client.GetDatabase(settings.DatabaseName);
 });
+
+builder.Services.AddSingleton<ProBlazorDbContext>();
+builder.Services.AddSingleton<DbMigrationsService>();
+
 
 using var host = builder.Build();
 

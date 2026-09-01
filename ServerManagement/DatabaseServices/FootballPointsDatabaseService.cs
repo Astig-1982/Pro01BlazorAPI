@@ -1,9 +1,9 @@
 namespace ServerManagement.DatabaseServices;
 
 using DatabaseManagement;
+using DatabaseManagement.Entities;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
-using ServerManagement.Models;
 
 public class FootballPointsDatabaseService(IOptions<ProBlazorDbSettings> proBlazorAPISettings)
 {

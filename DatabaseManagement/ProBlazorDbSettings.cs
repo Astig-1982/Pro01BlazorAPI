@@ -7,6 +7,6 @@ public sealed class ProBlazorDbSettings
 
     public string ConnectionString { get; set; } = null!;
     public string DatabaseName { get; set; } = null!;
-    public string MigrationsCollectionName { get; set; } = null!;
     public string CompetitionsCollectionName { get; set; } = null!;
+    public string DbVersionsCollectionName { get; set; } = null!;
 }

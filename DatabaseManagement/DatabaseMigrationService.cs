@@ -1,3 +1,4 @@
+/*
 namespace DatabaseManagement;
 
 using DatabaseManagement.Migrations;
@@ -168,3 +169,4 @@ public sealed class DatabaseMigrationService
         }
     }
 }
+*/
