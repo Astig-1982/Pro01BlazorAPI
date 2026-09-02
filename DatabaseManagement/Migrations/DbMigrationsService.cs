@@ -4,6 +4,9 @@ using DatabaseManagement.Entities;
 using MongoDB.Bson;
 using MongoDB.Driver;
 
+/// <summary>
+/// Applies pending database migrations in version order.
+/// </summary>
 public sealed class DbMigrationsService
 {
     private const string ExecutingStatus = "Executing";
@@ -11,13 +14,23 @@ public sealed class DbMigrationsService
 
     private readonly ProBlazorDbContext _dbContext;
 
+    /// <summary>
+    /// Creates a database migration service using the application database context.
+    /// </summary>
     public DbMigrationsService(ProBlazorDbContext dbContext)
     {
         _dbContext = dbContext;
     }
 
+    /// <summary>
+    /// Applies migrations newer than the highest recorded database version.
+    /// </summary>
     public async Task UpdateDatabaseAsync(CancellationToken cancellationToken = default)
     {
+        // don't execute migrations if there are duplicate versions in the DbVersions collection
+        if (!await VersionIsUnique(cancellationToken))
+            return;
+
         // The highest stored version determines which migrations still need to run.
         var latestDbVersion = await _dbContext.DbVersions
             .Find(FilterDefinition<DbVersion>.Empty)
@@ -28,7 +41,7 @@ public sealed class DbMigrationsService
 
         if (1 > highestVersion)
         {
-            // MongoDB treats creating an index with the same definition and name as an idempotent operation.
+            // create index
             var indexKeys = Builders<DbVersion>.IndexKeys
                 .Ascending(dbVersion => dbVersion.Version);
 
@@ -57,6 +70,35 @@ public sealed class DbMigrationsService
         }
     }
 
+    /// <summary>
+    /// Checks whether every migration version occurs only once.
+    /// </summary>
+    private async Task<bool> VersionIsUnique(CancellationToken cancellationToken)
+    {
+        // Check that there aren't multiple instances of Version in collection as this field needs to be unique.
+        var duplicateVersion = await _dbContext.DbVersions
+            .Aggregate()
+            .Group(new BsonDocument
+            {
+                { "_id", "$Version" },
+                { "count", new BsonDocument("$sum", 1) }
+            })
+            .Match(new BsonDocument("count", new BsonDocument("$gt", 1)))
+            .Limit(1)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (duplicateVersion is not null)
+        {
+            Console.WriteLine($"Database migration could not be executed because version {duplicateVersion["_id"]} has multiple records.");
+            return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Marks a recorded migration as completed and sets its application time.
+    /// </summary>
     private async Task CompleteMigrationIfRecordedAsync(
         int version,
         CancellationToken cancellationToken)
