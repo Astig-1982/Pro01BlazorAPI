@@ -1,3 +1,4 @@
+using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
 namespace DatabaseManagement.Entities;
@@ -5,6 +6,7 @@ namespace DatabaseManagement.Entities;
 public class DbVersion
 {
     [BsonId]
+    [BsonRepresentation(BsonType.ObjectId)]
     public string? Id { get; set; }
     public int? Version { get; set; }
     public string? Description { get; set; }
