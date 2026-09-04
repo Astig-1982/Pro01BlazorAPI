@@ -1,11 +1,13 @@
 using DatabaseManagement;
-using DatabaseManagement.Migrations;
+using DatabaseMigrations.Migrations;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 
 var builder = Host.CreateApplicationBuilder(args);
+
+// -------------------- Create database connection for this project -------------
 
 // Bind the MongoDB settings from appsettings.json so the migration project can run independently.
 builder.Services.Configure<ProBlazorDbSettings>(
@@ -18,17 +20,19 @@ builder.Services.AddSingleton<IMongoClient>(serviceProvider =>
     return new MongoClient(settings.ConnectionString);
 });
 
-builder.Services.AddSingleton(serviceProvider =>
+builder.Services.AddSingleton<IMongoDatabase>(serviceProvider =>
 {
     var settings = serviceProvider.GetRequiredService<IOptions<ProBlazorDbSettings>>().Value;
     var client = serviceProvider.GetRequiredService<IMongoClient>();
     return client.GetDatabase(settings.DatabaseName);
 });
 
-builder.Services.AddSingleton<ProBlazorDbContext>();
-builder.Services.AddSingleton<DbMigrationsService>();
+// -------------------- Finished creating database connection for this project -------------
 
+// we are registering the context as a singleton to prevent a new client/connection pool from being created for every context or request
+builder.Services.AddSingleton<DatabaseMigrationsDbContext>(); 
+builder.Services.AddSingleton<DbMigrationsService>();
 
 using var host = builder.Build();
 
-// DatabaseMigrationService and individual migrations will be registered and invoked in a later step.
+// Migration execution will be added later.

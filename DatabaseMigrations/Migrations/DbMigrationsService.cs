@@ -1,5 +1,6 @@
-namespace DatabaseManagement.Migrations;
+namespace DatabaseMigrations.Migrations;
 
+using DatabaseManagement;
 using DatabaseManagement.Entities;
 using MongoDB.Bson;
 using MongoDB.Driver;
@@ -12,12 +13,12 @@ public sealed class DbMigrationsService
     private const string ExecutingStatus = "Executing";
     private const string CompletedStatus = "Completed";
 
-    private readonly ProBlazorDbContext _dbContext;
+    private readonly DatabaseMigrationsDbContext _dbContext;
 
     /// <summary>
     /// Creates a database migration service using the application database context.
     /// </summary>
-    public DbMigrationsService(ProBlazorDbContext dbContext)
+    public DbMigrationsService(DatabaseMigrationsDbContext dbContext)
     {
         _dbContext = dbContext;
     }

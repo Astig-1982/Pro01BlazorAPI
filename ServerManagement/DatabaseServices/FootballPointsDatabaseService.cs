@@ -2,14 +2,11 @@ namespace ServerManagement.DatabaseServices;
 
 using DatabaseManagement;
 using DatabaseManagement.Entities;
-using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 
-public class FootballPointsDatabaseService(IOptions<ProBlazorDbSettings> proBlazorAPISettings)
+public class FootballPointsDatabaseService(ServerManagementDbContext dbContext)
 {
-    private readonly IMongoCollection<Competition> _competitions = new MongoClient(proBlazorAPISettings.Value.ConnectionString)
-        .GetDatabase(proBlazorAPISettings.Value.DatabaseName)
-        .GetCollection<Competition>(proBlazorAPISettings.Value.CompetitionsCollectionName);
+    private readonly IMongoCollection<Competition> _competitions = dbContext.FootballCompetitions;
 
         public async Task SaveCompetitionsAsync(List<Competition> data)
         {

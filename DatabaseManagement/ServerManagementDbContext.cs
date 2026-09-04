@@ -3,15 +3,12 @@ using MongoDB.Driver;
 
 namespace DatabaseManagement;
 
-public sealed class ProBlazorDbContext
+public sealed class ServerManagementDbContext
 {
     public IMongoCollection<Competition> FootballCompetitions { get; }
 
-    public IMongoCollection<DbVersion> DbVersions { get; }
-
-    public ProBlazorDbContext(IMongoDatabase database)
+    public ServerManagementDbContext(IMongoDatabase database)
     {
         FootballCompetitions = database.GetCollection<Competition>(nameof(FootballCompetitions));
-        DbVersions = database.GetCollection<DbVersion>(nameof(DbVersions));
     }
 }
