@@ -35,4 +35,16 @@ builder.Services.AddSingleton<DbMigrationsService>();
 
 using var host = builder.Build();
 
-// Migration execution will be added later.
+// execute migrations
+var dbMigrationsService = host.Services.GetRequiredService<DbMigrationsService>();
+
+try
+{
+    await dbMigrationsService.UpdateDatabaseAsync();
+    return 0;
+}
+catch (Exception exception)
+{
+    Console.Error.WriteLine(exception);
+    return 1;
+}

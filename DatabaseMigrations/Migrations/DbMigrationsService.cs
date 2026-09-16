@@ -28,9 +28,11 @@ public sealed class DbMigrationsService
     /// </summary>
     public async Task UpdateDatabaseAsync(CancellationToken cancellationToken = default)
     {
+        Console.WriteLine("Starting database migrations...");
+
         // don't execute migrations if there are duplicate versions in the DbVersions collection
         if (!await VersionIsUnique(cancellationToken))
-            return;
+            throw new InvalidOperationException("Database migration could not be executed because there are duplicate version records in the DbVersions collection.");
 
         // The highest stored version determines which migrations still need to run.
         var latestDbVersion = await _dbContext.DbVersions
@@ -39,9 +41,13 @@ public sealed class DbMigrationsService
             .FirstOrDefaultAsync(cancellationToken);
 
         var highestVersion = latestDbVersion?.Version ?? 0;
+        var hasPendingMigrations = false;
 
         if (1 > highestVersion)
         {
+            hasPendingMigrations = true;
+            Console.WriteLine("Applying migration for version 1...");
+
             // create index
             var indexKeys = Builders<DbVersion>.IndexKeys
                 .Ascending(dbVersion => dbVersion.Version);
@@ -68,7 +74,14 @@ public sealed class DbMigrationsService
                 cancellationToken: cancellationToken);
 
             await CompleteMigrationIfRecordedAsync(1, cancellationToken);
+
+            Console.WriteLine("Migration for version 1 completed successfully.");
         }
+
+        if (!hasPendingMigrations)
+            Console.WriteLine("No new migrations were applied. The database is already up to date.");
+
+        Console.WriteLine("Database migrations completed successfully.");
     }
 
     /// <summary>
@@ -89,10 +102,7 @@ public sealed class DbMigrationsService
             .FirstOrDefaultAsync(cancellationToken);
 
         if (duplicateVersion is not null)
-        {
-            Console.WriteLine($"Database migration could not be executed because version {duplicateVersion["_id"]} has multiple records.");
             return false;
-        }
 
         return true;
     }
