@@ -1,0 +1,41 @@
+@page "/footballRelated"
+@rendermode InteractiveServer
+
+
+<div class="container">
+    <h1>Football Related</h1>
+</div>
+
+<div class="button-div">
+    <button @onclick="GetCompetitions">Competitions</button>
+    <button @onclick="SaveCompetitions" disabled="@_competitionsSaved">Save Competitions</button>
+</div>
+
+<div class="competitions-div">
+    <table>
+        <thead>
+            <tr>
+                <th>Competition Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var competition in _competitions.Take(10))
+            {
+                <tr>
+                    <td>@competition.Name</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .button-div {
+        margin-left: 5rem;
+    }
+
+    .competitions-div {
+        margin-top: 2rem;
+        marging-bottom: 2rem;
+    }
+</style>
