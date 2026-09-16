@@ -1,7 +1,7 @@
 namespace ServerManagement.API;
 
 /// <summary>
-/// This class contains the endpoints
+/// This class contains the endpoints for internal API requests i.e. requests to the database
 /// </summary>
 public static class APIEndpoints
 {

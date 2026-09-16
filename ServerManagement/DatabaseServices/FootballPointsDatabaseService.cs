@@ -14,9 +14,17 @@ public class FootballPointsDatabaseService
     }
 
     public async Task SaveCompetitionsAsync(List<Competition> data)
-    { 
-        // saves Competitions to the database
-        var bulkSave = data.Select(i => new InsertOneModel<Competition>(i)).ToList();
+    {
+        // make sure we only save records that don't already exist in the database
+        var bulkSave = data
+            .Where(competition => competition.DatabaseId is null)
+            .Select(competition => new InsertOneModel<Competition>(competition))
+            .ToList<WriteModel<Competition>>();
+
+        if (bulkSave.Count == 0)
+            return;
+
         await _competitions.BulkWriteAsync(bulkSave);
+        Console.WriteLine($"{bulkSave.Count} competitions saved to the database.");
     }
 }

@@ -4,7 +4,6 @@ using MongoDB.Driver;
 using ServerManagement.API;
 using ServerManagement.Components;
 using ServerManagement.DatabaseServices;
-using ServerManagement.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 

@@ -12,7 +12,7 @@
 
 <div class="button-div">
     <button @onclick="GetCompetitions">Competitions</button>
-    <button @onclick="SaveCompetitions">Save Competitions</button>
+    <button @onclick="SaveCompetitions" disabled="@_competitionsSaved">Save Competitions</button>
 </div>
 
 <div class="competitions-div">
@@ -39,6 +39,7 @@
     [Inject]
     public FootballPointsDatabaseService DatabaseService { get; set; } = null!;
     private List<Competition> _competitions =[];
+    private bool _competitionsSaved;
 
     private async Task GetCompetitions()
     {
@@ -46,6 +47,7 @@
         {
             var response = await ApiService.GetCompetitionsAsync();
             _competitions = response.Competitions;
+            _competitionsSaved = false;
         }
         catch (Exception ex)
         {
@@ -55,7 +57,15 @@
 
     private async Task SaveCompetitions()
     {
-        await DatabaseService.SaveCompetitionsAsync(_competitions.Take(10).ToList());
+        try
+        {
+            await DatabaseService.SaveCompetitionsAsync(_competitions.Take(10).ToList());
+            _competitionsSaved = true;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error saving competitions: {ex.Message}");
+        }
     }
 }
 
